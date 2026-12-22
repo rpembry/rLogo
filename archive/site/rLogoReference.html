@@ -1,0 +1,158 @@
+<html>
+<head>
+<title>rLogo Programmer's Reference</title>
+</head>
+<body>
+<h2>Programmer's Reference</h2>
+
+<h3>Miscellaneous</h3>
+
+You may place comments in <b><i>rLogo</i></b> programs by preceding
+them with an apostrophe. Everything following an apostrophe on a line
+is ignored. Example:<p>
+<pre>
+to test 'showing the use of comments
+'This line will be ignored
+fd 20   ' Move the turtle forward.
+left 90 ' Then turn left.
+end     ' That's it!
+</pre>
+
+<b><i>rLogo</i></b> Expressions may be built with the following
+operators:<p>
+<pre>
++ is Additon (5+3)
+- is Subtraction (5-3)
+* is Multiplication (5*3)
+/ is Division (5/3)
+</pre><p>
+Normally, <b><i>rLogo</i></b> evaluates multiplication, then division,
+then addition, then subtraction; however, you may change this by using
+parentheses:<p>
+
+<pre>
+show 5*5+2
+show 5*(5+2)
+</pre>
+
+<b><i>rLogo</i></b> supports the following LOGICAL operators:<br>
+(:x&gt;:y) (x is greater than y)<br>
+(:x&lt;:y) (x is less than y)<br>
+(:x=:y) (x is equal to y)<br>
+For LOGICAL AND, use '*'. Eg: ((:x&gt;:y)*(:y&lt:z)) (x is greater than y
+and y is less than z)<br>
+For LOGICAL OR, use '+'. Eg: ((:x&gt:y)+(:x=:y)) (x is greater than
+or equal to y)<br>
+For LOGICAL NOT, use '~'. Eg: ~(:x&gt:y) (x is not greater than y)<br>
+
+<h3>Command Summary</h3><p>
+
+The command summary uses the following conventions: <p>
+<LI><b>command</b>,abbreviation "string parameters" (numeric parameters) [list
+parameters] - explanation of the command.<p>
+
+Where:<p>
+<b>command</b> - specifies the rLogo Command<br>
+abbreviation - where applicable, specifies an easier to type abbreviation
+for the command<br>
+"string parameters" - specifies that a word should follow.<br>
+(numeric parameter) - specifies that a number should follow<br>
+[list parameter] - specifies that a List should follow (all Lists must
+be enclosed in [brackets] and may include one or more commands.)<p>
+
+<b>Drawing</b><p>
+
+<LI><b>forward</b>,fd (distance) - causes the Turtle to move forward the
+specified number of units.
+
+<LI><b>back</b>,bk (distance) - causes the Turtle to move backwards the
+specified number of units.
+
+<LI><b>right</b>,rt (angle) - causes the Turtle to turn right by the
+specified number of degrees.
+
+<LI><b>left</b>,lt (angle) - causes the Turtle to turn left by the specified
+number of degrees.
+
+<LI><b>write</b> "(message)" - prints a message on the screen, at the current
+Turtle Position. <b>Message should be enclosed in parentheses!</b>
+
+<LI><b>home</b> - returns the Turtle to its home position, the center of the
+screen.
+
+<LI><b>hideturtle</b>,ht - makes the Turtle Invisible
+
+<LI><b>showturtle</b>,st - makes the Turtle Visible
+
+<LI><b>clearscreen</b>,cs - clears the <b>Output Window</b>
+
+<LI><b>penup</b>,pu - "lifts" the Turtle's pen; it will not draw until <b>
+pendown</b> is received.
+
+<LI><b>pendown</b>,pd - "lowers" the Turtle's pen; causes it to resume
+drawing after a <b>penup</b> command was issued.
+
+<LI><b>setpencolor</b>,setpc (red) (green) (blue) - changes the pen color to
+the specified color. (red), (green), and (blue) must range from 0 to 255.
+
+<LI><b>setbackcolor</b>,setbc (red) (green) (blue) - changes the background
+color to the specified color. (red), (green), and (blue) must range from 0 to
+255.
+
+<p><b>Flow Control</b>
+<LI><b>repeat</b> (count) [instructionlist] - repeats the commands in the
+[instruction list] the specified number of times.
+<LI><b>ifelse</b> (condition) [true_instructionlist] [false_instructionlist]
+- Conditonally executes commands. If (condition) evaluates to true (a
+non-zero value), the [true_instructionlist] is executed; otherwise, the
+[false_instructionlist] is executed.
+<LI><b>while</b> (condition) [instructionlist] - executes the commands in
+[instructionlist] as long as condition is true (non-zero). Be careful of
+accidentally creating endless loops!
+
+<p><b>Visual Effects</b>
+<LI><b>manual</b> - disables automatic screen refreshes. The turtle will
+still draw, but the screen will not be updated until a <b>paint</b> or
+<b>auto</b> command is issued.
+
+<LI><b>auto</b> - reenables automatic screen refreshes. Reverses the effect
+of the <b>manual</b> command.
+
+<LI><b>paint</b> - forces an immediate screen refresh. Used in conjunction
+with the <b>manual</b> command.
+
+<LI><b>pause</b> (duration)- pauses for the specified number of
+<b>milliseconds</b>. There are 1000 milliseconds in a second, so <b>pause
+1000</b> causes a 1 second pause.
+
+
+<p><b>Programming</b>
+<LI><b>show</b> ":variable" - outputs the value of the named variable to the
+<b>Command Box</b>. Note that the variable name <b>must</b> be preceded by a
+colon.
+<LI><b>dump</b> - dumps all procedures and variables into the Command Box,
+suitable for copying and pasting into a text editor for permanent storage.
+You may load this file later by pasting into the <b>batch</b> editor, or you
+may use it with <b><i>rLogo Runtime</i></b>.
+
+<LI><b>batch</b> - invokes the Batch Editor, which loads and
+immediately executes any commands that are typed or pasted into it.
+
+<LI><b>end</b> - has no effect during normal <b><i>rLogo</i></b> programming,
+but is necessary to separate subroutines when using the Batch Editor or
+<b><i>rLogo Runtime</i></b>.
+
+<LI><b>params</b> [parameter list]- used to specify parameters that must be
+passed to a subroutine.
+
+<LI><b>to</b> "newcommand" - creates a new subroutine (or edits an existing
+subroutine) with the specified name.
+
+<LI><b>make</b> "variable" (value) - assigns a value to a variable. Note that
+the variable must be preceded by a colon when accessed, but a colon is not
+used when assigning a value.
+
+
+
+</body>
+</html>

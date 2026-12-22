@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>rLogo · Turtle graphics</title>
+<meta name="description" content="A working exhibit of Randall P. Embry’s 1996 Logo applet. Steer the turtle and watch it write your program.">
+<!-- MIT License
+
+Copyright (c) 1996-2026 Randall P. Embry
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE. -->
+<style>:root{--blue:#2249ce;--ink:#1d2332;--line:#d7d9dc;--muted:#565f72;--paper:#f6f5ef;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:0 clamp(14px,3.5vw,64px);background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif;max-width:1560px}
+header,main,footer,.identity,nav,.bar,.readout,.tools,.deck,.actions{display:flex;align-items:center}
+header,footer,.bar,.readout,.deck{justify-content:space-between}
+header{padding:24px 0 22px;gap:12px;flex-wrap:wrap}
+.identity{gap:12px}.identity span{margin-left:7px;padding-left:19px;border-left:1px solid #c4c6cd;font-size:13px;line-height:1.45;color:var(--muted)}
+h1{font:italic 700 46px/1 Georgia,serif;letter-spacing:-3px;margin:0}
+h2{font-size:17px;letter-spacing:-.4px;margin:0}
+button,select,.switches label{color:inherit;font:600 14px/1.2 system-ui,sans-serif;border:1px solid transparent;padding:10px 14px;border-radius:7px;cursor:pointer;background:none;white-space:nowrap}
+button:disabled{cursor:default;color:#818896;opacity:.65}
+button:not(:disabled):hover,select:hover,.switches label:hover{background:#eaeffa;color:#193aaf}
+button:not(:disabled):active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #6088f3;outline-offset:1px}
+.outline,select,.deck button,.switches label,#stop{background:white;border-color:#cdd0d8;box-shadow:0 1px 1px #00000008}
+nav{gap:5px}#saveBtn{margin-left:6px}
+main{gap:18px;align-items:stretch}
+section{background:#fff;border:1px solid #cfd1d6;border-radius:15px;overflow:hidden;min-width:0;box-shadow:0 3px 5px #24345705}
+.board,.program{display:flex;flex-direction:column}
+.board{flex:1.45}.program{flex:1}
+.bar{gap:8px;height:62px;padding:0 21px;border-bottom:1px solid var(--line)}
+.tools button,select{font:600 13px system-ui,sans-serif;padding:7px 10px}
+select{max-width:51%;text-overflow:ellipsis}
+#zoom{width:61px;font:13px var(--mono);padding:6px 0}
+#grid[aria-pressed=true]{background:#ecf1ff;color:var(--blue)}
+#less,#more{font-size:18px;padding:5px 9px}
+#stage{position:relative;flex:1;min-height:clamp(310px,calc(100dvh - 438px),660px);overflow:hidden}
+#plot{position:absolute;inset:0;width:100%;height:100%;display:block}
+.readout{font:12px var(--mono);padding:11px 20px;background:#fafbfd;color:var(--muted);border-block:1px solid var(--line)}
+.deck{padding:16px clamp(14px,2vw,34px);gap:14px;flex-wrap:wrap;justify-content:space-evenly}
+.directions,.switches{display:grid;gap:5px}
+.directions{grid-template-columns:repeat(3,minmax(65px,1fr))}
+.directions button:first-child,.directions button:last-child{grid-column:2}
+.directions button:nth-child(2){grid-column:1}
+.deck button,.switches label{padding:8px 10px;min-height:36px}
+.directions button{background:#f3f6ff;border-color:#c3ceef;color:#1c3eaf}
+.directions button:nth-child(3){background:white;color:var(--ink)}
+.switches{min-width:140px}
+.switches label{display:flex;gap:10px;align-items:center;justify-content:center;padding-block:6px}
+input[type=color]{height:22px;width:58px;border:none;cursor:pointer;padding:0;background:transparent}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-webkit-color-swatch{border-radius:4px;border:1px solid #aaa}
+.editor{display:flex;flex:1;position:relative;min-height:270px;overflow:hidden}
+.editor:focus-within{box-shadow:inset 0 0 0 2px #aebff5}
+#numbers,textarea,pre,code,#feedback{font:15px/1.65 var(--mono)}
+#numbers{width:47px;color:#838ba0;text-align:right;white-space:pre;padding:18px 11px 18px 0;overflow:hidden;position:absolute;top:0;bottom:0;background:#f7f8fa;border-right:1px solid #ebedf1;user-select:none}
+textarea{position:absolute;left:47px;top:0;bottom:0;right:0;width:calc(100% - 47px);padding:18px 16px;border:0;resize:none;outline:none!important;background:transparent;tab-size:2;color:#173577;caret-color:var(--ink)}
+#feedback{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:104px;overflow:auto;padding:12px 19px;border-block:1px solid var(--line);color:#247150;background:#f8fbf8}
+#feedback.error{color:#a53015;background:#fff4ef}
+.actions{gap:6px;padding:17px 18px 0;flex-wrap:wrap}
+#run{background:var(--blue);color:white;padding-inline:22px}
+#run:hover{background:#1635a5}
+#stop:not(:disabled){color:#bf3d1d}#fresh{margin-left:auto}
+.tip{font-size:14px;color:var(--muted);margin:14px 20px 20px}
+footer{font-size:12px;color:var(--muted);padding:15px 2px;gap:12px}
+dialog{border:none;border-radius:15px;color:var(--ink);padding:28px;max-width:min(92%,585px);max-height:86dvh}
+dialog::backdrop{background:#18203b88}
+dialog form{float:right}dialog h2{font-size:22px}
+pre,code{background:#f2f5fe;color:#133896}pre{padding:12px;overflow:auto;border-radius:6px}
+@media(max-width:1030px){main{gap:12px}.board{flex:1.22}.bar{padding:0 14px}.directions{grid-template-columns:repeat(3,minmax(55px,1fr))}.switches{min-width:112px}.deck button,.switches label{padding-inline:7px;font-size:13px}.actions{padding:14px 10px 0;gap:2px}.actions button{padding-inline:10px}.tip{margin:14px}}
+@media(max-width:850px){main{flex-direction:column}.identity span{display:none}header{padding:15px 0}h1{font-size:38px}.identity svg{width:33px}.identity{gap:6px}#stage{min-height:clamp(265px,41svh,410px)}.deck{padding:11px;gap:10px}.editor{min-height:275px}.bar{height:52px}}
+@media(max-width:510px){nav{gap:0}nav button,.tools button{font-size:12px;padding:8px 6px}header{gap:4px}h1{font-size:33px}.identity svg{display:none}h2{font-size:15px}.readout{font-size:11px;padding:10px}#zoom{width:44px}.directions{grid-template-columns:repeat(3,1fr)}.switches{min-width:0}.deck button,.switches label{padding-inline:5px;font-size:12px}.deck{gap:7px;padding:10px 4px}.bar{padding:0 10px}.actions button,#run{padding-inline:11px}#numbers{width:34px;padding-right:7px}textarea{left:34px;width:calc(100% - 34px);padding-inline:10px}.editor *{font-size:14px}footer{font-size:11px}}
+a{color:#1b40ae;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+header{padding:19px 0 12px}
+.context{display:flex;gap:12px 32px;align-items:center;justify-content:space-between;margin-bottom:19px}
+.context p{font-size:14px;margin:0;max-width:88ch;color:#454d5f}
+.context strong{color:#21283a}
+.context div{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 20px;font-size:14px;font-weight:600;white-space:nowrap}
+#stage{min-height:clamp(310px,calc(100dvh - 490px),660px)}
+article{margin:40px auto 0;padding:32px 0;border-block:1px solid #c8c9cb}
+article h2{font:700 clamp(26px,3vw,38px) Georgia,serif;letter-spacing:-1px}
+.caption{margin:6px 0 25px;font-size:14px;color:var(--muted)}
+.stories{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,52px)}
+time{font:bold 14px var(--mono);color:var(--blue)}
+.stories h3{margin:7px 0 13px;font:600 22px Georgia,serif;letter-spacing:-.4px}
+.stories p{font-size:15px;line-height:1.6;color:#343b49;margin:10px 0}
+#geometry{margin-top:6px;color:var(--blue)}
+.original{display:flex;gap:5%;align-items:center;padding-top:32px;margin-top:32px;border-top:1px solid var(--line)}
+.original figure{margin:0;width:38%;flex:none}.original img{display:block;width:100%;border:1px solid var(--line)}
+figcaption{font-size:13px;margin-top:8px;color:var(--muted)}
+blockquote{font:italic clamp(22px,2.15vw,34px)/1.23 Georgia,serif;margin:0;max-width:33ch}
+.original p{max-width:60ch}.original a{font-weight:600}
+@media(max-width:760px){.original{display:block}.original figure{width:100%;margin-bottom:23px}}
+@media(max-width:850px){.context{display:block}.context div{margin-top:8px;justify-content:flex-start}.context p,.context div{font-size:13px}.stories{grid-template-columns:1fr}#stage{min-height:clamp(265px,39svh,410px)}footer{flex-wrap:wrap}}
+</style>
+<body>
+<header>
+  <div class="identity">
+    <svg width="45" height="44" viewBox="0 0 45 44" aria-hidden="true">
+      <path d="M4 28H18L27 19" fill="none" stroke="#ea5328" stroke-width="3" stroke-dasharray="4 3"/>
+      <path d="M10 14L40 5 32 35 26 20Z" fill="#214adc" stroke="#214adc" stroke-width="2"/>
+      <path d="M26 20L37 8" stroke="#fff" stroke-width="2"/>
+    </svg>
+    <h1>rLogo</h1><span>Randall P. Embry<br><b>1996 · Restored 2026</b></span>
+  </div>
+  <nav>
+    <button id="guideBtn">Quick guide</button>
+    <button id="openBtn">Open</button><input type="file" id="openFile" accept=".logo,.txt,text/plain" hidden>
+    <button class="outline" id="saveBtn">Save .logo ↓</button>
+  </nav>
+</header>
+<aside class="context">
+  <p><strong>A working piece of computing history.</strong> This browser edition preserves my 1996 Java applet. Play with it to see how the early web worked. For serious programming today, I’d choose a modern Logo environment.</p>
+  <div><a href="https://randallembry.substack.com/p/toy-computers-and-a-turtle">Toy Computers and a Turtle ↗</a>
+  <a href="https://github.com/rpembry/rLogo">Source on GitHub ↗</a></div>
+</aside>
+<main>
+  <section class="board">
+    <div class="bar">
+      <h2>Drawing</h2>
+      <div class="tools">
+        <button id="grid" aria-pressed="true">Grid</button>
+        <button id="less" aria-label="Zoom out">−</button>
+        <button id="zoom" title="Reset zoom">100%</button>
+        <button id="more" aria-label="Zoom in">+</button>
+        <button id="exportBtn" title="Save drawing as a scalable vector image">SVG ↓</button>
+      </div>
+    </div>
+    <div id="stage">
+      <svg id="plot" role="img" aria-label="Turtle drawing" xmlns="http://www.w3.org/2000/svg">
+        <g id="marks" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"></g>
+        <path id="cursor" d="M-5 -7 L10 0 -5 7 Z" fill="#fff" stroke="#214adc" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="readout"><span id="coords"></span><span id="count"></span></div>
+    <div class="deck">
+      <div class="directions">
+        <button data-action="forward" title="Forward 10 units">Forward</button>
+        <button data-action="left" title="Left 10 degrees">Left</button>
+        <button data-action="home" title="Return to center, then clear the drawing">Home</button>
+        <button data-action="right" title="Right 10 degrees">Right</button>
+        <button data-action="back" title="Back 10 units">Back</button>
+      </div>
+      <div class="switches">
+        <button id="pen" data-action="penup"></button>
+        <button id="turtle" data-action="hideturtle"></button>
+        <label>Ink <input id="color" type="color" value="#000000" aria-label="Choose pen color"></label>
+      </div>
+    </div>
+  </section>
+  <section class="program">
+    <div class="bar">
+      <h2>Command box</h2>
+      <select id="examples" aria-label="Load an example">
+        <option value="">Examples</option>
+      </select>
+    </div>
+    <div class="editor">
+      <div id="numbers" aria-hidden="true"></div>
+      <textarea id="code" aria-label="Logo program" wrap="off" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="off" placeholder="Try forward 50 or use the controls"></textarea>
+    </div>
+    <div id="feedback" role="status" aria-live="polite"></div>
+    <div class="actions">
+      <button id="run" title="Run from the beginning (Ctrl or Cmd + Enter)">▶&ensp;Run</button>
+      <button id="stop" disabled>■&ensp;Break</button>
+      <button id="undo" disabled>Undo</button>
+      <button id="fresh">New</button>
+    </div>
+    <p class="tip">Move the turtle to write a program. Each click moves 10 units or turns 10°. Edit the commands, then press <b>Run</b> to draw again.</p>
+  </section>
+</main>
+<article id="letters">
+  <h2>Mail from the turtle’s travels</h2>
+  <p class="caption">A few stories from the old rLogo inbox, paraphrased to keep the correspondents private.</p>
+  <div class="stories">
+    <div><time>2005–2006</time><h3>Why won’t it close?</h3>
+    <p>One instructor was about to put rLogo in front of an introductory computing class. A year later, a fifth-grade teacher wrote in with a puzzle. The class could draw a hexagon just fine. What went wrong with seven sides?</p>
+    <p>rLogo does integer division. Six turns of 60° make 360°. Divide 360 by 7 and the turtle turns just 51° each time. After seven turns it’s 3° short. You can still see the gap.</p>
+    <button class="outline" id="geometry">Try six and seven sides ↑</button></div>
+    <div><time>2007</time><h3>Can I turn off the buttons?</h3>
+    <p>A math teacher wanted a copy of the whole site for class, with one change. Could the students be made to type the commands themselves?</p>
+    <p>The buttons were the part that wrote the program for you. Randall sent the site along. The buttons stayed.</p>
+    <p>That year another instructor was working on getting the turtle to understand Italian.</p></div>
+    <div><time>2008–2011</time><h3>A third dimension</h3>
+    <p>The developer of Logo3D wrote that some of rLogo’s code had made its way into a three-dimensional turtle. A copy of that 2008 note survived inside a reply Randall sent in 2011.</p>
+    <p>In between, the Logo Tree project asked about rLogo’s ancestry. Today its <a href="https://pavel.it.fmi.uni-sofia.bg/logotree/logo.html?233">rLogo entry</a> puts TI Logo II one generation back. AdaLogo and Logo3D both list rLogo as an influence.</p></div>
+  </div>
+  <div class="original">
+    <figure><img alt="The recovered Java applet drawing the Growing Flower example above its command box and color sliders" src="data:image/png;base64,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"><figcaption>Growing Flower in the original Java interface, running again in 2026.</figcaption></figure>
+    <div><blockquote>“Way back when actual people wrote software, I sometimes did some weird things to make something work.”</blockquote>
+      <p>Randall P. Embry</p>
+      <p>The Wayback Machine had all 17 Java source files. They compiled unchanged under Java 8. A small desktop window now hosts the applet. The browser edition uses JavaScript to run the same seven example programs.</p>
+      <a href="https://randallembry.substack.com/p/toy-computers-and-a-turtle">Read the story of rLogo’s return ↗</a>
+    </div>
+  </div>
+</article>
+<footer><span>© Randall P. Embry · <a href="https://github.com/rpembry/rLogo/blob/main/LICENSE">MIT license</a> · <a href="https://github.com/rpembry/rLogo/releases/latest">Downloads</a></span><span>Runs offline · Save your program before closing.</span></footer>
+<dialog id="guide">
+  <form method="dialog"><button class="outline">Close</button></form>
+  <h2>Draw your first square</h2>
+  <p>Choose <b>New</b>, click <b>Forward</b> twice, then <b>Right</b> nine times. The command box now says <code>forward 20</code> and <code>right 90</code>. Repeat that pair three more times. Or type this and press <b>Run</b>.</p>
+  <pre>repeat 4 [forward 20 right 90]</pre>
+  <p>The turtle starts in the middle facing right. <b>Home</b> returns it there without drawing. Press again to clear the drawing. <b>New</b> clears the program too. <b>Undo</b> restores the previous edit or click.</p>
+  <h3>Give your turtle a new word</h3>
+  <pre>to box
+params [size]
+repeat 4 [fd :size rt 90]
+end
+repeat 18 [box 70 rt 20]</pre>
+  <p>Put a colon in front of a variable to read its value. Use <code>help topics</code> or <code>help repeat</code> for more. Run starts over with a clean drawing and variables. Use Ctrl or ⌘ + Enter to run, Esc to break.</p>
+  <p>The first five 1996 demos loop. Press <b>Break</b> to stop one. Choose <b>New</b> before recording another drawing. Open a saved program to edit it, then press Run. The SVG download contains just the drawing.</p>
+  <p>This browser edition reimplements Randall P. Embry’s Java applet. The original source, tutorial and demos survive in the project archive.</p>
+</dialog>
+<script>const demos = {"Spokes": "to spoke\nparams [x y]\nrepeat :x [fd :y left 360/:x]\nend\nto demo\nwhile (1=1) [\nhome\npenup\nback 70\npendown\ncs\npaint\nsetpencolor 242 0 0\nrepeat 20 [ spoke 3 45 left 18]\nfd 140\nsetpencolor 0 255 0\nrepeat 20 [ spoke 3 45 left 18]\npause 4000\n]\nend\ndemo\n", "Snowflake 1": "to snowflake1\nrepeat 8 [\n   repeat 8 [\n      left 135\n      fd 30\n   ]\n   left 45\n]\nend\n\nto demo\nwhile (1=1) [\n  home\n  cs\n  snowflake1\n  penup\n  fd 50\n  pendown\n  pause 4000\n]\nend\n\ndemo", "Snowflake 2": "to snowflake2\nrepeat 6 [\n   repeat 8 [\n      left 135\n      fd 30\n   ]\n   left 60\n]\nend\n\nto demo\n\nwhile (1=1) [\n  home\n  cs\n  snowflake2\n  penup\n  fd 50\n  pendown\n  pause 4000\n]\nend\ndemo", "Wheel": "to wheel2\nrepeat 12 [\n   repeat 3 [\n      fd 30\n      rt 120\n   ]\n   rt 30\n]\nend\nto demo\nwhile (1=1) [\n  home\n  cs\n  wheel2\n  penup\n  fd 50\n  pendown\n  pause 4000\n]\nend\ndemo", "Flower": "to flower\nrepeat 9 [\n  rt 30 forward 30 left 40 forward 20\n  left 130 forward 30 left 40 forward 20\n  left 20 forward 10 left 120 forward 10\n]\nend\nto demo\nwhile (1=1) [\n  home\n  cs\n  flower\n  penup\n  fd 50\n  pendown\n  pause 4000\n]\nend\ndemo", "Growing Flower": "make stemlength 135\nto demo\nmanual\nhideturtle\nhome\nlt 90\nmake length 9\nmake stemlength 60\nsetbc 0 206 176\nrepeat 15 [\ncs\nsetpencolor 0 140 43\nback :stemlength\nmake stemlength :stemlength+5\nfd :stemlength\nsetpencolor 243 0 213\nrepeat 18 [ repeat 6 [ fd :length left 60] left 20]\nmake length :length+2\npaint\npause 100\n]\nsetbc 255 255 255\nauto\nshowturtle\nend\ndemo\n", "Rolling Shapes": "to roll\nmanual\nsetpencolor 243 0 213\nhome\nhideturtle\nmake flip 0\nmake sides 3\nrepeat 5 [\nrepeat 22 [\ncs\nrepeat :sides [fd 30 left 360/:sides]\npaint\npause 200\nifelse (:flip=0) [left 6] [right 6]\n]\nifelse (:flip=0) [make flip 1] [make flip 0]\nmake sides :sides+1\n]\nshowturtle\nend\nroll", "Runtime sample": "to box\nrepeat 4 [fd 10 left 90]\nend\nhome\ncs\nbox"};</script>
+<script>// rLogo batch interpreter. The application owns drawing, timing and interruption.
+(() => {
+  "use strict";
+
+  const aliases = new Map(Object.entries({
+    fd: "forward", bk: "back", rt: "right", lt: "left",
+    pu: "penup", pd: "pendown", ht: "hideturtle", st: "showturtle",
+    cs: "clearscreen", setpc: "setpencolor", setbc: "setbackcolor", "?": "help",
+  }));
+  const help = new Map(Object.entries({
+    forward: "forward 20 moves 20 units in the current direction.",
+    back: "back 20 moves 20 units backward.",
+    right: "right 90 turns clockwise by 90 degrees.",
+    left: "left 90 turns counterclockwise by 90 degrees.",
+    penup: "penup stops the turtle drawing as it moves.",
+    pendown: "pendown resumes drawing.",
+    hideturtle: "hideturtle hides the triangle.",
+    showturtle: "showturtle brings back the triangle.",
+    clearscreen: "clearscreen erases the drawing and keeps the turtle in place.",
+    home: "home centers the turtle facing right.",
+    setpencolor: "setpencolor 255 0 0 draws in red. Use RGB values from 0 to 255.",
+    setbackcolor: "setbackcolor 0 0 0 gives a black background.",
+    repeat: "repeat 4 [fd 30 rt 90] draws a square.",
+    while: "while (:x>0) [fd :x make x :x-1] loops until x reaches zero.",
+    ifelse: "ifelse (:x>0) [fd :x] [home] chooses between two lists.",
+    run: "run [fd 30 rt 90] executes a list.",
+    make: "make x 30 sets x. Read it with :x.",
+    show: "show (3*4) prints 12 in the command output.",
+    write: "write (Hello world) puts text at the turtle.",
+    to: "to box\nrepeat 4 [fd 30 rt 90]\nend\nbox",
+    params: "to box\nparams [size]\nrepeat 4 [fd :size rt 90]\nend\nbox 30",
+    end: "end finishes a procedure definition.",
+    manual: "manual defers screen updates until paint or auto.",
+    paint: "paint shows the drawing so far.",
+    auto: "auto refreshes the screen and resumes automatic updates.",
+    pause: "pause 1000 waits one second.",
+    batch: "The editor already accepts a whole program. Paste your commands and run them.",
+    dump: "dump prints the current variables and procedures.",
+    help: "Try help forward for a command or help topics for a list.",
+    tutorial: "Try forward 20 and right 90. Next, try help tutorial2.",
+    tutorial2: "Try repeat 4 [forward 20 right 90]. Next, try help tutorial3.",
+    tutorial3: "Try repeat 20 [repeat 4 [forward 20 right 90] right 18].",
+  }));
+  const canonical = name => aliases.get(name) || name;
+
+  function fail(token, message) {
+    const error = new SyntaxError(`Line ${token.line}: ${message}`);
+    error.line = token.line;
+    throw error;
+  }
+
+  // Keep a parenthesized expression (or a message with spaces) in one word.
+  // Square brackets build lists once, even when the same list runs many times.
+  function scan(source) {
+    const root = {items: []};
+    const lists = [root];
+    let i = 0, line = 1;
+    while (i < source.length) {
+      const ch = source[i];
+      const items = lists.at(-1).items;
+      const token = {line, start: i};
+      if (/\s/.test(ch)) {
+        if (ch === "\n") line++;
+        i++;
+      } else if (ch === "'") {
+        while (i < source.length && source[i] !== "\n") i++;
+      } else if (ch === "[") {
+        token.items = [];
+        items.push(token);
+        lists.push(token);
+        i++;
+      } else if (ch === "]") {
+        if (lists.length === 1) fail(token, "Unexpected ].");
+        lists.pop();
+        i++;
+      } else {
+        let depth = 0;
+        while (i < source.length) {
+          const c = source[i];
+          if (!depth && (/\s/.test(c) || "'[]".includes(c))) break;
+          if (c === "(") depth++;
+          if (c === ")") depth--;
+          if (depth < 0) fail(token, "Unexpected ).");
+          if (c === "\n") line++;
+          i++;
+        }
+        if (depth) fail(token, "Missing ).");
+        token.text = source.slice(token.start, i);
+        token.key = token.text.toLowerCase();
+        items.push(token);
+      }
+    }
+    if (lists.length > 1) fail(lists.at(-1), "Missing ].");
+    return root.items;
+  }
+
+  function variableName(token, parent) {
+    if (!token?.key || /[\s:()~*/+<>=-]/.test(token.key)) {
+      fail(token || parent, `Expected a name after ${parent.text}.`);
+    }
+    return token.key;
+  }
+
+  // The applet's batch loader registers procedures before running the commands.
+  function load(source) {
+    const tokens = scan(source);
+    const procedures = new Map(), commands = [];
+    // A keyword requested with "help to" or "help end" is just a topic.
+    function keyword(i, name) {
+      if (tokens[i]?.key !== name) return false;
+      const previous = tokens[i - 1];
+      return previous?.line !== tokens[i].line || canonical(previous.key) !== "help";
+    }
+    for (let i = 0; i < tokens.length; i++) {
+      const start = tokens[i];
+      if (!keyword(i, "to")) {
+        commands.push(start);
+        continue;
+      }
+      const name = tokens[++i]?.key;
+      if (!name || /[\s():]/.test(name)) fail(start, "Expected a procedure name after to.");
+      if (help.has(canonical(name))) fail(start, `Cannot redefine ${name}.`);
+      let params = [];
+      if (tokens[i + 1]?.key === "params") {
+        const header = tokens[++i];
+        const list = tokens[++i];
+        if (!list?.items) fail(header, "Expected params [names].");
+        params = list.items.map(t => variableName(t, header));
+      }
+      const body = [];
+      while (++i < tokens.length && !keyword(i, "end")) {
+        if (keyword(i, "to")) fail(start, `Missing end for ${name}.`);
+        body.push(tokens[i]);
+      }
+      if (!tokens[i]) fail(start, `Missing end for ${name}.`);
+      const definition = source.slice(start.start, tokens[i].start + tokens[i].text.length);
+      procedures.set(name, {params, body, definition});
+    }
+    return {procedures, commands};
+  }
+
+  // In the Java Expression class, * binds tighter than / and + tighter than -.
+  // Use signed 32-bit arithmetic and truncate division toward zero as Java did.
+  const precedence = "=<>-+/*";
+  function number(token, vars) {
+    const parts = token.key.match(/:[^\s:~*/+<>=()-]+|\d+|\S/g) || [];
+    let i = 0;
+    function parse(min = 0) {
+      const part = parts[i++];
+      let value;
+      if (part === "(") {
+        value = parse();
+        if (parts[i++] !== ")") fail(token, "Expected ).");
+      } else if (part === "-" && parts[i] === "2147483648") {
+        i++;
+        value = -2147483648;
+      } else if (part === "-" || part === "~") {
+        const arg = parse(precedence.length);
+        value = part === "-" ? -arg | 0 : Number(!arg);
+      } else if (part?.startsWith(":") && part.length > 1) {
+        value = vars.get(part.slice(1)) ?? 0;
+      } else if (part && /^\d+$/.test(part) && Number(part) <= 2147483647) {
+        value = Number(part) | 0;
+      } else {
+        fail(token, `Expected an integer expression, got “${token.text}”.`);
+      }
+      while (i < parts.length && precedence.indexOf(parts[i]) >= min) {
+        const op = parts[i++];
+        const rhs = parse(precedence.indexOf(op) + 1);
+        switch (op) {
+          case "*": value = Math.imul(value, rhs); break;
+          case "/":
+            if (!rhs) fail(token, "Division by zero.");
+            value = (value / rhs) | 0;
+            break;
+          case "+": value = (value + rhs) | 0; break;
+          case "-": value = (value - rhs) | 0; break;
+          case ">": value = Number(value > rhs); break;
+          case "<": value = Number(value < rhs); break;
+          case "=": value = Number(value === rhs); break;
+        }
+      }
+      return value;
+    }
+    const result = parse();
+    if (i !== parts.length) fail(token, `Invalid expression “${token.text}”.`);
+    return result;
+  }
+
+  function message(token, vars) {
+    const text = token.text;
+    // "write (1996 Java Cup)" is a label, but "write (:year+1)" is a value.
+    const syntax = text.replace(/:[^\s:~*/+<>=()-]+/g, "0");
+    if (/\d/.test(syntax) && /^[\d\s~*/+<>=()-]+$/.test(syntax)) return String(number(token, vars));
+    return text.startsWith("(") && text.endsWith(")") ? text.slice(1, -1) : text;
+  }
+
+  function* run(source) {
+    const {procedures, commands} = load(source.replace(/\r\n?/g, "\n"));
+    const vars = new Map();
+    // Explicit frames allow deep recursion and give the UI a chance to stop
+    // programs that never draw anything, including while 1 [].
+    const stack = [];
+    function enter(items, count = 1, condition = null) {
+      if (count <= 0 || (condition && !number(condition, vars))) return;
+      const caller = stack.at(-1);
+      if (caller && caller.i === caller.items.length && caller.count === 1 && !caller.condition) {
+        stack.pop();
+      }
+      stack.push({items, i: 0, count, condition});
+    }
+    enter(commands);
+    let steps = 0;
+    while (stack.length) {
+      if (++steps % 512 === 0) yield {op: "tick", args: []};
+      const frame = stack.at(-1);
+      const {items, condition} = frame;
+      if (frame.i === items.length) {
+        if (condition ? number(condition, vars) : --frame.count > 0) frame.i = 0;
+        else stack.pop();
+        continue;
+      }
+      const command = items[frame.i++];
+      if (command.items) {
+        enter(command.items);
+        continue;
+      }
+      const op = canonical(command.key);
+      function take(list = false) {
+        const arg = items[frame.i++];
+        if (!arg || !!arg.items !== list) {
+          fail(command, `${op} needs ${list ? "a [list]" : "an argument"}.`);
+        }
+        return arg;
+      }
+      const integer = () => number(take(), vars);
+      const block = () => take(true).items;
+      const show = text => ({op: "show", args: [text]});
+      switch (op) {
+        case "forward": case "back": case "right": case "left": case "pause": {
+          const value = integer();
+          if (op === "pause" && value < 0) fail(command, "Pause needs a nonnegative duration.");
+          yield {op, args: [value]};
+          break;
+        }
+        case "setpencolor": case "setbackcolor": {
+          const args = [integer(), integer(), integer()];
+          if (args.some(n => n < 0 || n > 255)) fail(command, "RGB values must be 0 to 255.");
+          yield {op, args};
+          break;
+        }
+        case "home": case "clearscreen": case "penup": case "pendown":
+        case "showturtle": case "hideturtle": case "auto": case "manual": case "paint":
+          yield {op, args: []};
+          break;
+        case "show": case "write":
+          yield {op, args: [message(take(), vars)]};
+          break;
+        case "make": vars.set(variableName(take(), command), integer()); break;
+        case "run": enter(block()); break;
+        case "repeat": {
+          const count = integer();
+          enter(block(), count);
+          break;
+        }
+        case "while": {
+          const test = take();
+          enter(block(), 1, test);
+          break;
+        }
+        case "ifelse": {
+          const test = integer(), yes = block(), no = block();
+          enter(test ? yes : no);
+          break;
+        }
+        case "dump": {
+          const values = Array.from(vars, ([name, n]) => `make ${name} ${n}`);
+          const definitions = Array.from(procedures.values(), p => p.definition);
+          yield show([...values, ...definitions].join("\n") || "Nothing to dump.");
+          break;
+        }
+        case "batch": yield show(help.get("batch")); break;
+        case "help": {
+          const topic = items[frame.i]?.line === command.line ? canonical(take().key) : "help";
+          yield show(topic === "topics" ? [...help.keys()].join(" ") :
+            help.get(topic) || help.get("help"));
+          break;
+        }
+        case "end": break;
+        case "params": fail(command, "Place params [names] directly after a procedure name."); break;
+        default: {
+          const proc = procedures.get(op);
+          if (!proc) fail(command, `I don't know how to ${command.text}.`);
+          // Like successive make commands in the Java interpreter, parameters
+          // are assigned left to right in the one shared variable table.
+          for (const name of proc.params) vars.set(name, integer());
+          enter(proc.body);
+        }
+      }
+    }
+  }
+
+  globalThis.RLogo = {run};
+  if (typeof module !== "undefined" && module.exports) module.exports = globalThis.RLogo;
+})();
+</script>
+<script>(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const code = $("code"), plot = $("plot"), marks = $("marks"), cursor = $("cursor");
+  const home = document.querySelector('[data-action="home"]');
+  const controls = [...document.querySelectorAll("[data-action]"), $("color")];
+  const examples = $("examples");
+  const first = [
+    "to ring", "  params [size]", "  repeat 18 [",
+    "    repeat 4 [fd :size rt 90]", "    rt 20", "  ]", "end", "",
+    "setpc 32 75 195", "ring 96", "setpc 234 74 26", "ring 53",
+    "setpc 0 0 0"
+  ].join("\n");
+  const starters = {
+    "Turning squares": first,
+    "Six and seven sides": [
+      "' Six sides on the left", "ht pu bk 92 lt 90 fd 47 rt 90 pd", "setpc 32 75 195",
+      "repeat 6 [fd 51 rt 360/6]", "", "' Seven sides on the right", "home pu fd 45 lt 90 fd 57 rt 90 pd",
+      "setpc 234 74 26", "repeat 7 [fd 55 rt 360/7]", "show (6*(360/6))", "show (7*(360/7))"
+    ].join("\n"),
+    "Square": "repeat 4 [forward 80 right 90]",
+    "Rectangle": "to rectangle\nparams [x y]\nrepeat 2 [forward :x left 90 forward :y left 90]\nend\n\nrectangle 120 60",
+    "Spiral": "make side 6\nrepeat 64 [\n  fd :side rt 91\n  make side :side+3\n]",
+  };
+  for (const [label, items] of [["Try a program", starters], ["1996 originals", demos]]) {
+    const group = document.createElement("optgroup");
+    group.label = label;
+    for (const name in items) group.append(new Option(name, name));
+    examples.append(group);
+  }
+
+  let state, program, waitId, lastButton, cleanSource, history = [], beforeEdit;
+  let zoom = 1, grid = true;
+  const xy = n => Math.round(n * 1000) / 1000;
+  const hex = rgb => "#" + rgb.map(x => x.toString(16).padStart(2, "0")).join("");
+  function feedback(message, error = false) {
+    $("feedback").textContent = message;
+    $("feedback").classList.toggle("error", error);
+  }
+  function view() {
+    const w = plot.clientWidth, h = plot.clientHeight;
+    const scale = Math.min(w/310, h/310, 2.25) * zoom;
+    if (!scale) return;
+    plot.setAttribute("viewBox", [-w/2/scale, -h/2/scale, w/scale, h/scale].join(" "));
+    $("zoom").textContent = Math.round(zoom * 100) + "%";
+    $("less").disabled = zoom <= .25;
+    $("more").disabled = zoom >= 4;
+    const stage = $("stage");
+    stage.style.backgroundImage = grid ? "radial-gradient(circle, #7a89a73e 1px, transparent 1.2px)" : "none";
+    stage.style.backgroundSize = (scale * 20) + "px " + (scale * 20) + "px";
+    stage.style.backgroundPosition = "center";
+    $("grid").setAttribute("aria-pressed", String(grid));
+  }
+  function reset() {
+    state = {x:0, y:0, heading:0, pen:true, visible:true, ink:"#000000", bg:"#ffffff",
+      manual:false, atHome:false, count:0, clear:true, queue:[], output:[]};
+    lastButton = null;
+  }
+  function paint() {
+    if (state.clear) marks.replaceChildren();
+    state.clear = false;
+    for (const item of state.queue) {
+      const shape = document.createElementNS(plot.namespaceURI, item.text === undefined ? "path" : "text");
+      if (item.text === undefined) {
+        shape.setAttribute("d", item.path);
+        shape.setAttribute("fill", "none");
+        shape.setAttribute("stroke", item.color);
+      } else {
+        shape.setAttribute("x", item.x);
+        shape.setAttribute("y", item.y);
+        shape.setAttribute("fill", item.color);
+        shape.setAttribute("font-family", "sans-serif");
+        shape.setAttribute("font-size", 12);
+        shape.textContent = item.text;
+      }
+      marks.append(shape);
+    }
+    state.queue = [];
+    const {x,y,heading,pen,visible,ink,bg,atHome,count} = state;
+    $("stage").style.backgroundColor = bg;
+    cursor.setAttribute("transform", "translate(" + xy(x) + " " + xy(y) + ") rotate(" + heading + ")");
+    cursor.style.display = visible ? "" : "none";
+    $("coords").textContent = "x " + xy(x) + "   y " + xy(y) + "   ∠ " + heading + "°";
+    $("count").textContent = count + (count === 1 ? " line" : " lines");
+    $("pen").textContent = pen ? "Pen down" : "Pen up";
+    $("pen").dataset.action = pen ? "penup" : "pendown";
+    $("turtle").textContent = visible ? "Hide turtle" : "Show turtle";
+    $("turtle").dataset.action = visible ? "hideturtle" : "showturtle";
+    $("color").value = ink;
+    home.textContent = atHome ? "Clear" : "Home";
+    home.dataset.action = atHome ? "cs" : "home";
+  }
+  function draw({op, args}) {
+    const s = state, v = args[0];
+    switch (op) {
+      case "forward": case "back": {
+        const distance = op === "forward" ? v : -v;
+        const angle = Math.PI * s.heading / 180;
+        const x = s.x + Math.cos(angle) * distance;
+        const y = s.y + Math.sin(angle) * distance;
+        if (s.pen) {
+          let path = s.queue.at(-1);
+          if (!path || !path.path || path.color !== s.ink || path.x !== s.x || path.y !== s.y) {
+            path = {color:s.ink, path:"M" + xy(s.x) + " " + xy(s.y)};
+            s.queue.push(path);
+          }
+          path.path += "L" + xy(x) + " " + xy(y);
+          path.x=x; path.y=y;
+          s.count++;
+        }
+        s.x=x; s.y=y; s.atHome=false;
+        break;
+      }
+      case "left": case "right":
+        s.heading = ((s.heading + (op === "left" ? -v : v)) % 360 + 360) % 360;
+        s.atHome=false; break;
+      case "home": s.x=s.y=s.heading=0; s.atHome=true; break;
+      case "clearscreen": s.clear=true; s.queue=[]; s.count=0; s.atHome=false; break;
+      case "penup": case "pendown": s.pen=op === "pendown"; break;
+      case "showturtle": case "hideturtle": s.visible=op === "showturtle"; break;
+      case "setpencolor": s.ink=hex(args); break;
+      case "setbackcolor": s.bg=hex(args); break;
+      case "manual": s.manual=true; break;
+      case "auto": s.manual=false; paint(); break;
+      case "paint": paint(); break;
+      case "write": s.queue.push({text:v, x:s.x, y:s.y, color:s.ink}); break;
+      case "show":
+        s.output.push(v);
+        if (s.output.length > 100) s.output.shift();
+        break;
+    }
+  }
+  function busy(on) {
+    for (const el of controls) el.disabled=on;
+    $("stop").disabled=!on;
+    $("run").disabled=on;
+  }
+  function stop(message, error=false) {
+    clearTimeout(waitId);
+    program=null;
+    busy(false);
+    paint();
+    if (message) feedback(message, error);
+  }
+  function advance() {
+    const until = performance.now() + 9;
+    try {
+      do {
+        const step = program.next();
+        if (step.done) {
+          cleanSource=code.value;
+          stop(state.output.join("\n") || (state.count ? "Done. Edit a command and run it again." : "Ready to draw."));
+          return;
+        }
+        const e = step.value;
+        if (e.op === "pause") {
+          if (!state.manual) paint();
+          waitId=setTimeout(advance, e.args[0]);
+          return;
+        }
+        draw(e);
+      } while (performance.now() < until);
+      if (!state.manual) paint();
+      if (state.output.length) feedback(state.output.join("\n"));
+      waitId=setTimeout(advance, 10);
+    } catch (e) {
+      stop(e.message, true);
+      if (e.line) {
+        const lines=code.value.split("\n");
+        const pos=lines.slice(0,e.line-1).reduce((a,b) => a+b.length+1,0);
+        code.focus();
+        code.setSelectionRange(pos, pos+(lines[e.line-1] || "").length);
+      }
+    }
+  }
+  function run() {
+    clearTimeout(waitId);
+    cleanSource=null;
+    reset();
+    paint();
+    program=RLogo.run(code.value);
+    busy(true);
+    feedback("Running… Press Break to stop.");
+    advance();
+  }
+
+  function remember(previous) {
+    if (history.at(-1) !== previous) history.push(previous);
+    $("undo").disabled=false;
+  }
+  function numbering() {
+    $("numbers").textContent=code.value.split("\n").map((_,i) => i+1).join("\n");
+    $("numbers").scrollTop=code.scrollTop;
+  }
+  function replace(source, execute=true) {
+    if (source !== code.value) remember(code.value);
+    if (program) stop();
+    code.value=source;
+    code.scrollTop=0;
+    code.scrollLeft=0;
+    lastButton=null;
+    numbering();
+    if (execute) run();
+    else {
+      cleanSource=null;
+      reset(); paint();
+      feedback("Loaded. Press Run to draw.");
+    }
+  }
+  // In the 1996 Command Box, another click extends the previous movement.
+  function record(op) {
+    if (program) return;
+    if (cleanSource !== code.value) {
+      feedback("Run your edited program first, or choose New to start drawing.", true);
+      return;
+    }
+    const moving=["forward","back","right","left"].includes(op);
+    const repeat=moving && lastButton?.op === op;
+    const amount=repeat ? lastButton.amount+10 : 10;
+    const source=repeat ? code.value.slice(0,code.value.lastIndexOf("\n")+1) :
+      code.value + (code.value && !code.value.endsWith("\n") ? "\n" : "");
+    remember(code.value);
+    code.value=source + op + (moving ? " " + amount : "");
+    cleanSource=code.value;
+    lastButton={op, amount};
+    numbering();
+    code.scrollTop=code.scrollHeight;
+    code.scrollLeft=0;
+    $("numbers").scrollTop=code.scrollTop;
+    for (const e of RLogo.run(op + (moving ? " 10" : ""))) draw(e);
+    paint();
+    feedback("Recorded  ·  " + code.value.split("\n").at(-1));
+  }
+  function download(name, content, type) {
+    const a=document.createElement("a");
+    a.download=name;
+    a.href=URL.createObjectURL(new Blob([content],{type}));
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+  }
+  $("saveBtn").onclick=() => download("drawing.logo",code.value,"text/plain;charset=utf-8");
+  $("exportBtn").onclick=() => {
+    const svg=document.createElementNS(plot.namespaceURI,"svg");
+    const box=marks.getBBox();
+    const w=Math.max(1,box.width)+32, h=Math.max(1,box.height)+32;
+    svg.setAttribute("viewBox",[box.x-16,box.y-16,w,h].join(" "));
+    svg.setAttribute("width",w*3); svg.setAttribute("height",h*3);
+    const paper=document.createElementNS(plot.namespaceURI,"rect");
+    for (const [key,v] of Object.entries({x:box.x-16,y:box.y-16,width:w,height:h,fill:state.bg})) paper.setAttribute(key,v);
+    svg.append(paper,marks.cloneNode(true));
+    download("drawing.svg",new XMLSerializer().serializeToString(svg),"image/svg+xml");
+  };
+  $("openBtn").onclick=() => $("openFile").click();
+  $("openFile").onchange=async e => {
+    const file=e.target.files[0];
+    if (!file) return;
+    try { replace(await file.text(),false); }
+    catch { feedback("Could not read that program.",true); }
+    e.target.value="";
+  };
+  examples.onchange=() => {
+    const name=examples.value;
+    if (!name) return;
+    examples.value="";
+    replace(starters[name] ?? demos[name]);
+  };
+  $("guideBtn").onclick=() => $("guide").showModal();
+  $("geometry").onclick=() => {
+    zoom=1; view();
+    replace(starters["Six and seven sides"]);
+    plot.scrollIntoView({block:"center"});
+  };
+  $("run").onclick=run;
+  $("stop").onclick=() => stop("Stopped. Edit and run again, or choose New.");
+  $("fresh").onclick=() => { replace(""); zoom=1; view(); };
+  $("undo").onclick=() => {
+    if (history.length) {
+      code.value=history.pop();
+      $("undo").disabled=!history.length;
+      numbering(); run();
+    }
+  };
+  code.onbeforeinput=() => { beforeEdit=code.value; };
+  code.oninput=() => {
+    if (program) stop();
+    if (beforeEdit !== undefined) remember(beforeEdit);
+    lastButton=null;
+    numbering();
+    if (!code.value) run();
+    else feedback("Edited. Press Run to redraw.");
+  };
+  code.onscroll=() => { $("numbers").scrollTop=code.scrollTop; };
+  document.addEventListener("keydown", e => {
+    if ($("guide").open) return;
+    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {e.preventDefault(); run();}
+    if (e.key === "Escape" && program) $("stop").click();
+  });
+  for (const el of document.querySelectorAll("[data-action]")) el.onclick=() => record(el.dataset.action);
+  $("color").onchange=e => {
+    const rgb=e.target.value.slice(1).match(/../g).map(x => parseInt(x,16));
+    record("setpencolor " + rgb.join(" "));
+    e.target.value=state.ink;
+  };
+  $("grid").onclick=() => { grid=!grid; view(); };
+  $("less").onclick=() => { zoom/=2; view(); };
+  $("more").onclick=() => { zoom*=2; view(); };
+  $("zoom").onclick=() => { zoom=1; view(); };
+  new ResizeObserver(view).observe(plot);
+  code.value=first;
+  numbering(); view(); run();
+})();
+</script>
+</body>
+</html>

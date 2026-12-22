@@ -1,0 +1,23 @@
+to snowflake2
+repeat 6 [
+   repeat 8 [
+      left 135
+      fd 30
+   ]
+   left 60
+]
+end
+
+to demo
+
+while (1=1) [
+  home
+  cs
+  snowflake2
+  penup
+  fd 50
+  pendown
+  pause 4000
+]
+end
+demo

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>rLogo · Turtle graphics</title>
+<meta name="description" content="A working exhibit of Randall P. Embry’s 1996 Logo applet. Steer the turtle and watch it write your program.">
+<!-- {{LICENSE}} -->
+<style>{{STYLE}}</style>
+<body>
+<header>
+  <div class="identity">
+    <svg width="45" height="44" viewBox="0 0 45 44" aria-hidden="true">
+      <path d="M4 28H18L27 19" fill="none" stroke="#ea5328" stroke-width="3" stroke-dasharray="4 3"/>
+      <path d="M10 14L40 5 32 35 26 20Z" fill="#214adc" stroke="#214adc" stroke-width="2"/>
+      <path d="M26 20L37 8" stroke="#fff" stroke-width="2"/>
+    </svg>
+    <h1>rLogo</h1><span>Randall P. Embry<br><b>1996 · Restored 2026</b></span>
+  </div>
+  <nav>
+    <button id="guideBtn">Quick guide</button>
+    <button id="openBtn">Open</button><input type="file" id="openFile" accept=".logo,.txt,text/plain" hidden>
+    <button class="outline" id="saveBtn">Save .logo ↓</button>
+  </nav>
+</header>
+<aside class="context">
+  <p><strong>A working piece of computing history.</strong> This browser edition preserves my 1996 Java applet. Play with it to see how the early web worked. For serious programming today, I’d choose a modern Logo environment.</p>
+  <div><a href="https://randallembry.substack.com/p/toy-computers-and-a-turtle">Toy Computers and a Turtle ↗</a>
+  <a href="https://github.com/rpembry/rLogo">Source on GitHub ↗</a></div>
+</aside>
+<main>
+  <section class="board">
+    <div class="bar">
+      <h2>Drawing</h2>
+      <div class="tools">
+        <button id="grid" aria-pressed="true">Grid</button>
+        <button id="less" aria-label="Zoom out">−</button>
+        <button id="zoom" title="Reset zoom">100%</button>
+        <button id="more" aria-label="Zoom in">+</button>
+        <button id="exportBtn" title="Save drawing as a scalable vector image">SVG ↓</button>
+      </div>
+    </div>
+    <div id="stage">
+      <svg id="plot" role="img" aria-label="Turtle drawing" xmlns="http://www.w3.org/2000/svg">
+        <g id="marks" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"></g>
+        <path id="cursor" d="M-5 -7 L10 0 -5 7 Z" fill="#fff" stroke="#214adc" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="readout"><span id="coords"></span><span id="count"></span></div>
+    <div class="deck">
+      <div class="directions">
+        <button data-action="forward" title="Forward 10 units">Forward</button>
+        <button data-action="left" title="Left 10 degrees">Left</button>
+        <button data-action="home" title="Return to center, then clear the drawing">Home</button>
+        <button data-action="right" title="Right 10 degrees">Right</button>
+        <button data-action="back" title="Back 10 units">Back</button>
+      </div>
+      <div class="switches">
+        <button id="pen" data-action="penup"></button>
+        <button id="turtle" data-action="hideturtle"></button>
+        <label>Ink <input id="color" type="color" value="#000000" aria-label="Choose pen color"></label>
+      </div>
+    </div>
+  </section>
+  <section class="program">
+    <div class="bar">
+      <h2>Command box</h2>
+      <select id="examples" aria-label="Load an example">
+        <option value="">Examples</option>
+      </select>
+    </div>
+    <div class="editor">
+      <div id="numbers" aria-hidden="true"></div>
+      <textarea id="code" aria-label="Logo program" wrap="off" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="off" placeholder="Try forward 50 or use the controls"></textarea>
+    </div>
+    <div id="feedback" role="status" aria-live="polite"></div>
+    <div class="actions">
+      <button id="run" title="Run from the beginning (Ctrl or Cmd + Enter)">▶&ensp;Run</button>
+      <button id="stop" disabled>■&ensp;Break</button>
+      <button id="undo" disabled>Undo</button>
+      <button id="fresh">New</button>
+    </div>
+    <p class="tip">Move the turtle to write a program. Each click moves 10 units or turns 10°. Edit the commands, then press <b>Run</b> to draw again.</p>
+  </section>
+</main>
+<article id="letters">
+  <h2>Mail from the turtle’s travels</h2>
+  <p class="caption">A few stories from the old rLogo inbox, paraphrased to keep the correspondents private.</p>
+  <div class="stories">
+    <div><time>2005–2006</time><h3>Why won’t it close?</h3>
+    <p>One instructor was about to put rLogo in front of an introductory computing class. A year later, a fifth-grade teacher wrote in with a puzzle. The class could draw a hexagon just fine. What went wrong with seven sides?</p>
+    <p>rLogo does integer division. Six turns of 60° make 360°. Divide 360 by 7 and the turtle turns just 51° each time. After seven turns it’s 3° short. You can still see the gap.</p>
+    <button class="outline" id="geometry">Try six and seven sides ↑</button></div>
+    <div><time>2007</time><h3>Can I turn off the buttons?</h3>
+    <p>A math teacher wanted a copy of the whole site for class, with one change. Could the students be made to type the commands themselves?</p>
+    <p>The buttons were the part that wrote the program for you. Randall sent the site along. The buttons stayed.</p>
+    <p>That year another instructor was working on getting the turtle to understand Italian.</p></div>
+    <div><time>2008–2011</time><h3>A third dimension</h3>
+    <p>The developer of Logo3D wrote that some of rLogo’s code had made its way into a three-dimensional turtle. A copy of that 2008 note survived inside a reply Randall sent in 2011.</p>
+    <p>In between, the Logo Tree project asked about rLogo’s ancestry. Today its <a href="https://pavel.it.fmi.uni-sofia.bg/logotree/logo.html?233">rLogo entry</a> puts TI Logo II one generation back. AdaLogo and Logo3D both list rLogo as an influence.</p></div>
+  </div>
+  <div class="original">
+    <figure><img alt="The recovered Java applet drawing the Growing Flower example above its command box and color sliders" src="data:image/png;base64,{{FLOWER}}"><figcaption>Growing Flower in the original Java interface, running again in 2026.</figcaption></figure>
+    <div><blockquote>“Way back when actual people wrote software, I sometimes did some weird things to make something work.”</blockquote>
+      <p>Randall P. Embry</p>
+      <p>The Wayback Machine had all 17 Java source files. They compiled unchanged under Java 8. A small desktop window now hosts the applet. The browser edition uses JavaScript to run the same seven example programs.</p>
+      <a href="https://randallembry.substack.com/p/toy-computers-and-a-turtle">Read the story of rLogo’s return ↗</a>
+    </div>
+  </div>
+</article>
+<footer><span>© Randall P. Embry · <a href="https://github.com/rpembry/rLogo/blob/main/LICENSE">MIT license</a> · <a href="https://github.com/rpembry/rLogo/releases/latest">Downloads</a></span><span>Runs offline · Save your program before closing.</span></footer>
+<dialog id="guide">
+  <form method="dialog"><button class="outline">Close</button></form>
+  <h2>Draw your first square</h2>
+  <p>Choose <b>New</b>, click <b>Forward</b> twice, then <b>Right</b> nine times. The command box now says <code>forward 20</code> and <code>right 90</code>. Repeat that pair three more times. Or type this and press <b>Run</b>.</p>
+  <pre>repeat 4 [forward 20 right 90]</pre>
+  <p>The turtle starts in the middle facing right. <b>Home</b> returns it there without drawing. Press again to clear the drawing. <b>New</b> clears the program too. <b>Undo</b> restores the previous edit or click.</p>
+  <h3>Give your turtle a new word</h3>
+  <pre>to box
+params [size]
+repeat 4 [fd :size rt 90]
+end
+repeat 18 [box 70 rt 20]</pre>
+  <p>Put a colon in front of a variable to read its value. Use <code>help topics</code> or <code>help repeat</code> for more. Run starts over with a clean drawing and variables. Use Ctrl or ⌘ + Enter to run, Esc to break.</p>
+  <p>The first five 1996 demos loop. Press <b>Break</b> to stop one. Choose <b>New</b> before recording another drawing. Open a saved program to edit it, then press Run. The SVG download contains just the drawing.</p>
+  <p>This browser edition reimplements Randall P. Embry’s Java applet. The original source, tutorial and demos survive in the project archive.</p>
+</dialog>
+<script>const demos = {{DEMOS}};</script>
+<script>{{ENGINE}}</script>
+<script>{{APP}}</script>
+</body>
+</html>

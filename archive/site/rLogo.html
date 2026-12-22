@@ -1,0 +1,590 @@
+<HTML>
+<HEAD>
+<TITLE>rLogo Tutorial</TITLE>
+</HEAD>
+<h3><i>rLogo</i> Tutorial</h3>
+
+<h2>Getting Started</h2>
+
+If you are impatient, and want to jump straight to the examples, please be
+sure to read the section titled <b>Important Note</b>. It might save you
+quite a bit of typing!<p>
+
+Below is the <b><i>rLogo</i></b> Applet. It is composed of three
+sections:<p>
+1. <b>Output Window</b> - The Output Window occupies the top half of the
+Applet. This is where the rLogo Turtle draws.<br>
+2. <b>Command Box</b> - The Command Box occupies the lower left section of
+the Applet. This is where you type in rLogo commands, and where rLogo sends
+messages.<br>
+3. <b>Control Panel</b> - The Control Panel occupies the lower right section
+of the Applet. It has several buttons and sliders with which you may control
+the Turtle.<br>
+
+<CENTER>
+<br>
+<APPLET code="rLogo.class" width=500 height=500>
+</APPLET>
+</CENTER>
+
+<h2>Important Notes</h2>
+
+<b>General</b><p>
+Some users may have trouble pressing the '<b>Enter</b>' key in the <b>Command
+Box</b>. If nothing happens when you press '<b>Enter</b>,' you are one of
+these users! Instead of pressing '<b>Enter</b>,' you need to click the button
+located below the <b>Command Box</b> labelled '<b>Enter</b>.'<p>
+
+Use the <b>break</b> button to stop a running program.<p>
+
+<b>If you get stuck, try typing 'help' in the Command Box</b>!!!<p>
+
+<b>Copy & Paste</b><p>
+
+If your operating system and web browser support "<i>Copy
+& Paste</i>" and you know how to use them, <b><i>rLogo</i></b>
+offers two major shortcuts:<p>
+
+To enter a <b>single line</b>, you may simply <b>copy</b> it from the
+tutorial, and <b>paste</b> it into the <b>Command Box</b>. Then, either
+press <b>Enter</b>, or click the <b>Enter Button</b>.<p>
+
+A special function has been built into <b><i>rLogo</i></b> that will allow
+many users to quickly load in the program examples without having to type
+them.  Use the following procedure to load in example programs:<p>
+
+1. <i>Select</i> and <i>Copy</i> a program block with your mouse and/or
+keyboard (do not include the dashed lines).<br>
+
+2. Type '<b>batch</b>' in the <b>Command Box</b> (don't type the quotes).
+The <b>Command Box</b> should now be labelled "<b>rLogo Batch Input</b>."<br>
+
+3. <i>Paste</i> the code into the edit box.<br>
+
+4. Click '<b>finished</b>' on the edit box. (It may take several seconds
+before any output appears.)<p>
+
+Likewise, there is a way to <b>SAVE</b> your work. It is the <b>dump</b>
+command. Simply type <b>dump</b> in the <b>Command Box</b>. The
+editor will pop up, with all of your subroutines and variable definitions,
+ready for you to <i>copy</i> and <i>paste</i> into your favorite text-editor
+or word-processor. (And you can load it back in later using the <b>batch</b>
+command)<p>
+
+
+<hr>
+<h2>Lession #1: Introduction to Turtle Graphics</h2>
+
+<i>This lesson will introduce you to Turtle Graphics and the Control Panel.</i><p>
+
+Notice the triangle located in the middle of the top panel. This
+is the <b>Turtle</b>. (The tip of the triangle shows the direction the Turtle
+is pointed.) <br>
+The <b>Control Panel</b> allows you to control the Turtle by clicking
+buttons. As you click the buttons, the <b>Command Box</b> records
+the actions that occur. These commands may be used in future rLogo
+programming.<p>
+
+Press the <b>forward</b> button. The Turtle will move
+forward 10 units. Also, a new line will appear in the <b>Command Box</b>. It
+says "<b>forward 10</b>."<br>
+
+Press <b>forward</b> again. The Turtle moves
+some more. The last line in the <b>Command Box</b> changes to "<b>forward
+20</b>." <br>
+
+Next, click on the <b>right</b> button. The Turtle turns a bit
+to the right. The <b>Command Box</b> receives a new line that says "<b>right
+10</b>." <br>
+
+Click the <b>right</b> button 8 more times (the <b>Command Box</b> will say
+"<b>right 90</b>)."<br>
+
+Now click <b>forward</b> two more times. <br>
+
+Then click <b>right</b> 9 more times.<br>
+
+Then click <b>forward</b> 2 more times. <br>
+
+Then click <b>right</b> 9 more times. <br>
+
+Finally, click <b>forward</b> 2 more times. <p>
+
+<i>You have just written a simple program that draws a box!!!</i>
+
+<h3>Analysis</h3>
+If you followed the example above exactly, the <b>Command Box</b> should show
+the following lines:
+
+<pre>
+forward 20
+right 90
+forward 20
+right 90
+forward 20
+right 90
+forward 20
+</pre>
+If it looks slightly different, don't worry. You probably just clicked once
+too many, or maybe once too few. If you want to try again, click the
+<b>home</b> button twice (the first time you click it, it returns the Turtle
+to its home positon, in the center of the screen. If you click it again
+before moving the Turtle, it will clear the screen.)<p>
+
+The lines that appear in the <b>Command Box</b> are the <i>commands</i> that
+<b><i>rLogo</b></i> understands.<br>
+You may type these <i>commands</i> directly into the <b>Command Box</b>, or
+you may use the <b>Control Panel</b> (the <b>forward</b>, <b>back</b>,
+<b>left</b>, <b>right</b>, and <b>home</b> buttons) to avoid some typing. Note
+that you have more flexibility by typing the commands directly, since you
+may specify <b>parameters</b> which give you more exact control. For
+instance, instead of hitting the <b>right</b> button 9 times, you can simply
+type <b>right 90</b>, which will cause the Turtle to immediately turn right
+by 90 degrees.<p>
+
+<b>Here are a few more things you can do with the control panel:</b><p>
+1. Normally, the Turtle draws whenever you press <b>forward</b> or
+<b>back</b>, but if you press the button that says "<b>Pen is Down</b>," it
+will change to "<b>Pen is Up</b>." Now, <b>forward</b> and <b>back</b> will
+still cause the Turtle to move, but no line will be drawn. Pressing it again
+will cause the Turtle to resume its drawing. <i>This is useful when you are
+composing complex drawings which aren't completely connected.</i><p>
+
+2. Sometimes the Turtle gets in the way of looking at your drawing. Press the
+<b>Turtle is Showing</b> button to hide the Turtle. Press it again to bring
+it back.<p>
+
+3. Tired of drawing black lines yet? You have a lot of control over the color
+of the lines that the Turtle draws. Notice the <b>red</b>, <b>green</b>, and
+<b>blue</b> <b>Color Sliders</b>. They control how much of
+each color is used by the pen. You may mix colors in a fashion similar to
+mixing paint. Try sliding the <b>red</b> <b>Color Slider</b>, all the way to
+the right. Notice how the <b>Color Sample Block</b> changes to bright red.
+Now click the <b>Change Color</b> button to change the color that the Turtle
+draws to red.<p>
+
+<i>Now, take a break, and draw a picture!!!</i>
+
+<h3>Lesson Summary</h3>
+<i>The <b>Control Panel</b> may be used to control the Turtle by using the
+following buttons:</i><p>
+
+<LI><b>Forward</b> - moves the Turtle forward 10 units; equivalent to typing
+'forward 10'<br>
+
+<LI><b>Back</b> - moves the Turtle backwards 10 units; equivalent to typing
+'back 10'<br>
+
+<LI><b>Left</b> - causes the Turtle to turn 10 degress to the left; equivalent
+to typing 'left 10'<br>
+
+<LI><b>Right</b> - causes the Turtle to turn 10 degrees to the right;
+equivalent to typing 'right 10'<br>
+
+<LI><b>Home/Clear Screen</b> - Pressing <b>Home</b> once returns the Turtle
+to the center of the Output Window. Its label will then read <b>Clear
+Screen</b>, until the Turtle is moved. Pressing <b>Clear Screen</b> will
+erase the Output Window. Pressing this is equivalent to typing 'home' or
+'clearscreen' (which may be abbreviated as 'cs'). <br>
+
+<LI><b>Pen is Down/Pen is Up</b> - Toggles the state of the Turtle's pen.
+Normally, the pen is down, and the Turtle draws. By pushing this button,
+the pen will go up, and the Turtle will not draw. Pushing it again resumes
+drawing. Pressing this is equivalent to typing 'penup' (which may be
+abbreviated as 'pu') or 'pendown' (which may be abbreviated as 'pd').<br>
+
+<LI><b>Turtle is Showing/Turtle is Hiding</b> - Toggles whether the Turtle
+shows up in the Output Window. Normally, the Turtle is visible, but pressing
+this button will temporarily hide it. Pushing it again will bring it back.
+Pressing this is equivalent to typing 'showturtle' (which may be
+abbreviated as 'st') or 'hideturtle' (which may be abbreviated as 'ht').<br>
+
+<LI><b>Change Color</b> - When rLogo first starts, the pen color is black. You
+may use the <b>Color Sliders</b> to change the color of the <b>Color Sample
+Block</b> (located to the left of the Sliders). Pressing <b>Change Color</b>
+will change the pen color to that of the <b>Color Sample Block</b>. This
+process is equivalent to typing 'setpencolor (red) (green) (blue)' (which
+may be abbreviated as 'setpc (red) (green) (blue)') where (red), (green),
+and (blue) are integers between 0 and 255 inclusive.<p>
+
+<hr>
+
+<h2>Lesson #2: Building a Better Box</h2>
+In Lesson #1, you learned how to draw a box, using only the control
+panel. rLogo has a more convenient way to draw a square, using the powerful
+<b>repeat</b> command. <p>
+
+You will need to learn about two more important but simple things about rLogo
+to effectively use the <b>repeat</b> command:<p>
+
+First, you need to know a little bit about <b>parameters</b>. A
+<b>parameter</b> is just a technical term for a piece of information that a
+command needs in order to be executed. <p>
+You have already seen several commands that use <b>parameters</b>, namely
+<b>forward</b>, which requires a parameter that tells it <i>how far to
+move</i>, and <b>right</b>, which requires a parameter which tells it
+<i>how many degrees to turn</i>.<p>
+
+Next, you need to know about rLogo <b>lists</b>. A <b>list</b> is
+composed by enclosing one or more commands inside square brackets (the
+<b>[</b> and the <b>]</b>). Here are three examples of rLogo <b>lists</b>:<p>
+
+<pre>
+[forward 10 left 90 forward 15 right 90 forward 20 right 45 forward 20]
+
+[forward 20]
+
+[forward 20 right 90]
+</pre><p>
+
+Now, you are ready for the <b>repeat</b> command. It requires two parameters:
+how many times to repeat, and a list of commands to repeat.<p>
+
+We now have a much better way to draw a box:<p>
+(If you want to try this out, don't forget that you can avoid some typing by
+using "Cut & Paste!" While this isn't a lot to type, it will be good practice
+for the longer examples which are coming soon.)<p>
+
+<pre>
+home
+cs
+repeat 4 [forward 20 right 90]
+</pre>
+
+
+Ok, so that example wasn't so impressive. How about this?<p>
+
+<pre>
+home
+cs
+repeat 20 [ repeat 4 [forward 20 right 90] right 18]
+</pre>
+
+Now think how long it would have taken to do that by pressing the Control
+Panel Buttons! Notice how we <b>nested</b> a <b>repeat</b> command inside of
+another <b>repeat</b> command. <b><i>rLogo</i></b> doesn't mind; it will
+happily process <b>any</b> command inside the repeat command list,
+including another <b>repeat</b> command!<p>
+
+<h3>Lesson Summary</h3>
+<b>Parameters</b> are values that are required by certain <b><i>rLogo</i></b>
+commands.<p>
+<b>Lists</b> are created by placing one or more <b>commands</b> inside square
+brackets (the <b>[</b> and the <b>]</b>).<p>
+The <b>repeat</b> command requires two parameters: the number of times to
+repeat, and a list of commands to repeat.
+
+<hr>
+
+<h2>Lesson #3: Introducing Subroutines</h2>
+Typing '<b>repeat 4 [forward 20 right 90]</b>' every time you want to draw a
+box could become a little confusing, especially when you <b>nest</b> the
+command inside of another repeat, like in the last example of Lesson #2.<p>
+
+There is an easier way: <b><i>rLogo</i></b> allows you to write
+<b>subroutines</b>, which are simply collections of commands that you give
+a new name. For instance, it would be nice to be able to just type
+'<b>box</b>', and have the Turtle draw a box. Here is how to do it:<p>
+
+1. Type this in the command box:<p>
+
+<pre>
+to box
+</pre>
+2. An <b>editor</b> window will <b>replace</b> the <b>Command Box</b>. Type
+these commands into the editor window:<p>
+
+<pre>
+repeat 4 [forward 20 right 90]
+</pre>
+
+3. Now, click the <b>finished</b> button, at the bottom of the editor
+window.<br>
+
+4. Now, whenever you type '<b>box</b>' into the command box, logo will draw a
+box! Click the <b>home</b> button twice, to clear the screen, then type
+'<b>box</b>' to watch a box be drawn.<br>
+
+If you want to change the way '<b>box</b>' works, just type '<b>to box</b>'
+again.
+<h3>Lesson Summary</h3>
+A subroutine is a collection of one or more <b><i>rLogo</i></b> commands. To
+create a new subroutine, or to change an existing subroutine, use the
+<b>to</b> command, supplying the name of the subroutine as a parameter.
+
+<hr>
+<h2>Lesson #4: Variables</h2>
+An <b><i>rLogo</i></b> variable is a word that you decide to associate
+with a numeric value. Try typing this in the Command Box:<p>
+
+<pre>
+make length 40
+</pre><p>
+
+You have just <b>assigned</b> the value of 40 to the <b>variable</b> named
+"length". To make sure of this, you can use the <b>show</b> command:
+
+<pre>
+show :length
+</pre><p>
+
+Be sure to put a colon (<b>:</b>) in front of the variable name!<p>
+
+You may now use the "length" variable in the place of a numeric parameter to
+an <b><i>rLogo</i></b> command. For instance:<p>
+
+<pre>
+repeat 4 [forward :length right 90]
+</pre><p>
+
+produces the same results as: <p>
+
+<pre>
+repeat 4 [forward 40 right 90]
+</pre><p>
+
+since the variable named "length" has a value of 40.<p>
+
+Next, change <b>length</b> and try again:<p>
+<pre>
+make length 20
+repeat 4 [forward :length right 90]
+</pre><p>
+
+Of course, we can change the <b>box</b> subroutine to use variables:<p>
+<pre>
+to box
+repeat 4 [ forward :length right 90]
+</pre><p>
+(Don't forget to click '<b>Finished</b>')<p>
+And now, we can change the way that the <b>box</b> subroutine works, simply
+by changing the value of <b>length</b>:
+
+<pre>
+home
+cs
+make length 5
+box
+make length 25
+box
+make length 50
+box
+</pre><p>
+
+<h3>Lesson Summary</h3>
+Variables are created by using the <b>make</b> command, with two parameters:
+the new variable name, and its value. Variables may be used in place of
+numeric parameters, by place a <b>:</b> in front of the variable name.
+
+<hr>
+
+<h2>Lesson #5: The PARAMS command</h2>
+You learned earlier that many <b><i>rLogo</i></b> commands require
+parameters. You can create subroutines which require parameters by using the
+<b>params</b> command. This way, you do not have to use the <b>make</b>
+command before invoking your subroutine.<p>
+
+Try this example:<p>
+<pre>
+to rectangle
+params [ x y ]
+repeat 2 [forward :x left 90 forward :y left 90]
+end
+</pre>
+Now type:<p>
+<pre>
+home
+cs
+rectangle 20 10
+rectangle 10 20
+rectangle 15 15
+</pre>
+
+Using <b>params</b>, the <b>box</b> procedure becomes:
+<pre>
+to box
+params [ length ]
+repeat 4 [ forward :length right 90]
+end
+</pre><p>
+
+And you type '<b>box 25</b>' to draw a box of length 25. This is much simpler
+than typing 'make length 25' before running box!!!<p>
+
+<h3>Lesson Summary</h3>
+The <b>params</b> command requires a single parameter: a list of variables.
+A subroutine that has a <b>params</b> command as its first line will require
+parameters when it is invoked. These parameters will be automatically
+assigned to the variables named in the list.
+
+<hr>
+
+<h2>Lesson #6: Fun with Geometry</h2>
+Perhaps you remember from Geometry that the sum of the angles of a closed
+figure equals 360 degrees. We can take advantage of this fact to draw
+polygons with any number of sides! Try this:
+<pre>
+to poly
+params [ sides length ]
+repeat :sides [ forward :length right (360/:sides)]
+end
+</pre>
+Now, invoke it with the following commands:
+<pre>
+home
+cs
+poly 3 20
+poly 5 30
+poly 8 30
+</pre>
+
+Notice how the <b>poly</b> subroutine has a <b>/</b> in it. This is the
+symbol for division. <b><i>rLogo</i></b> can also add, with the <b>+</b>
+symbol, subtract, with the <b>-</b> symbol, and multiply, with the <b>*</b>
+symbol.<p>
+
+The equation (360/:sides) is called a mathematical <b>expression</b>. You can
+experiment with more <b>expressions</b> by using the <b>show</b> command. Try
+these:
+<pre>
+show (10/2)
+show (10*2)
+show (10+2)
+show (5-2)
+make x 2
+make y 3
+show (:x+:y)
+show (:x*:y)
+show (2*:x)
+show (:x+:x)
+show (:y*2)
+show (:y+:y)
+</pre>
+
+<h3>Lesson Summary</h3>
+You may substitute mathematical expressions in place of numeric parameters, by
+simply enclosing them in parentheses. The <b>show</b> command is extremely
+useful when creating expressions.
+
+<hr>
+<h2>Lesson #7: Logical Expressions</h2>
+Next, you will learn about a special type of expression, known as a <b>Logical
+expression</b>. A <b>logical expression</b> can have only one of two values:
+TRUE, or FALSE. In <b><i>rLogo</i></b>, FALSE is represented by ZERO, and
+TRUE is represented by ONE, or any other value than ZERO.<p>
+
+Try the following:<p>
+
+<pre>
+show 5&gt;2
+show 5&lt;2
+show 0=0
+show 0=5
+show 5+5=10
+</pre><p>
+
+Within a subroutine, you may freely use <b>white-space</b> to make your
+programs easier to read. For example, the following are equivalent:<p>
+
+<b>Harder to read</b><p>
+<pre>
+repeat 18 [repeat 6 [ right 60 forward 20] rt 20]
+</pre><p>
+
+<b>Easier to read</b><p>
+<pre>
+repeat 18 [
+   repeat 6 [
+      right 60
+      forward 20
+   ]
+   rt 20
+]
+</pre><p>
+
+The next command to learn is <b>ifelse</b>. This command allows
+<i>conditional</i> execution of commands, based on the value of a logical
+expression. Its syntax is:<p>
+<b>ifelse condition [true-command-list] [false-command-list]</b><p>
+For instance, the following command will <i>always</i> move the turtle
+forward:<p>
+
+<pre>
+ifelse (1=2) [ back 20 ] [ forward 20 ]
+</pre><p>
+Likewise, a small change causes it to <i>always</i> move back:<p>
+<pre>
+ifelse (1=1) [ back 20 ] [ forward 20 ]
+</pre><p>
+Now, take a look at a less trivial example:<p>
+<pre>
+to wiggle
+params [distance]
+make x 0
+repeat :distance [
+  fd 20
+  ifelse (:x=0)
+    [ make x 1 left 20 ]
+    [ make x 0 right 20]
+]
+end
+home
+cs
+wiggle 10
+</pre>
+
+The <b>while</b> command also takes a logical expression as a parameter. It
+executes a list of commands as long as the expression is true. Try this:<p>
+
+<pre>
+to spiral
+params [length]
+while (:length>0)
+   [ forward :length right 90 make length :length-2]
+end
+home
+cs
+spiral 50
+
+</pre>
+
+<h3>Lesson Summary</h3>
+Logical expressions have one of two values: TRUE, or FALSE.<p>
+FALSE is equal to ZERO in <b><i>rLogo</i></b>; TRUE is any value other than 0. <p>
+The <b>ifelse</b> command takes three parameters: a logical expression to
+evaluate, the list of commands to execute if the expression is true, and
+the list of commands to execute if the expression is false.<p>
+The <b>while</b> command takes two parameters: a logical expression, and a
+list of commands to execute <i>while</i> the expression is true. Care
+must be taken to insure the the expression will eventually become false;
+otherwise, an infinite loop will occur.
+<hr>
+<h2>Lesson #8: Recursion</h2>
+You are now well on your way to understanding <b><i>rLogo</i></b>!
+Before you finish, you will be introduced to a final challenging concept,
+known as recursion.<p>
+
+Recursion occurs when a subroutine calls itself. Consider this alternate way
+to implement <b>spiral</b>, from above:
+
+<pre>
+to spiral
+params [length]
+fd :length
+right 90
+ifelse (:length>1) [spiral (:length-2)] []
+end
+home
+cs
+spiral 50
+</pre>
+
+<hr>
+
+This concludes the tutorial. You may wish to go back to the examples on the
+<A HREF="Index.html"><b><i>rLogo</i></b> Home Page</A> and study the source
+for more insight into the <b><i>rLogo</i></b> language.<p>
+
+
+</BODY>
+</HTML>

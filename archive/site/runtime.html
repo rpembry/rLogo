@@ -1,0 +1,49 @@
+<html>
+<head>
+<title>rLogo Runtime</title>
+</head>
+<body>
+
+Using <b><i>rLogo Runtime</i></b>, it is very simple to incorporate
+<b><i>rLogo</i></b> programs into your web pages. Basically, you need to
+save your work into a text file, download the <b>Runtime</b> classes,
+and place the appropriate html instructions in your page to load and run
+your <b><i>rLogo</i></b> program.<p>
+
+(If these instructions don't make sense, please ask your <b>local</b>
+expert.)<p>
+
+1. Download and unzip
+<A HREF="http://www.embry.com/rLogo/runtime.zip">
+http://www.embry.com/rLogo/runtime.zip</A> into your World Wide Web
+subdirectory.<br> (Be sure to unzip with the "-d" option, to preserve the
+directory structure.) <p>
+
+2. Place the following lines into your html file:<p>
+&lt;APPLET code="rLogoRuntime.class" width=<b><i>300</i></b>
+height=<b><i>200</i></b>&gt;<br>
+&lt;PARAM NAME="SRC" VALUE="<b><i>filename.logo</i></b>"&gt;<br>
+&lt;/APPLET&gt;<p>
+ Be sure to replace
+"<b>filename.logo</b>" with the name of the text file that contains your
+<b><i>rLogo</i></b> program. You may also change the width and height
+parameters to your preferences.<p>
+
+When you unzip <b>runtime.zip</b>, it will also create the files
+<b>rLogoRuntimeSample.html</b> and <b>rLogoSample.logo</b>. These files
+may be used to quickly test that <b><i>rLogo Runtime</i></b> has been
+properly installed.<p>
+
+There are several <b><i>rLogo</i></b> commands that you may find useful
+for creating visual effects. Normally, when you issue a drawing command it
+is executed immediately; however, you can use <b>manual</b> to cause
+redraws to not automatically occur until you force them with a <b>paint</b>
+command. The <b>auto</b> command performs a <b>paint</b>, then resumes normal
+redrawing. The <b>pause</b> command causes <b><i>rLogo</i></b> to pause for
+the specified number of milliseconds (there are 1000 milliseconds in a
+second.) See the source code for Examples #6 & #7 for sample usage of these
+commands. <p>
+
+
+</body>
+</html>
